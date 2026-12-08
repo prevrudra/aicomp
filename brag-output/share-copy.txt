@@ -1,0 +1,2 @@
+Same rain, 60 mm in 3 hours. With clean drains, our simulation puts 17 cm of water at Civic Centre, Jabalpur. With choked drains, 39 cm.
+Monsoon Shield lets you test a storm on the city before it comes. It's a student prototype, in English and Hindi.

@@ -1,0 +1,11 @@
+**/node_modules
+**/.next
+**/.venv
+**/target
+**/var
+**/__pycache__
+**/.DS_Store
+.git
+brag-output
+docs
+ai/pipeline

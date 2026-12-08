@@ -86,6 +86,20 @@ pages and map        flood physics,           fast copy of the
 
 After changing the flood engine or the terrain, run `ai/retrain.sh` to rebuild the AI model and the scores. It takes about 20 minutes.
 
+## Live site and updates
+
+The app runs at https://forecast.squem.com as three Docker containers (`compose.yaml`) behind nginx. `deploy/nginx.conf` is the nginx site before certbot added HTTPS to it. It limits how fast one visitor can run storms or send reports.
+
+To update the live site, copy the project folders to `/opt/monsoon-shield` on the server, then run this there:
+
+```bash
+cd /opt/monsoon-shield && docker compose up -d --build
+```
+
+For about two minutes after a restart the server works out the storms offered as buttons, so they open quickly. Any other storm takes around 10 seconds there.
+
+Reports are kept in the `monsoon-shield_reports` Docker volume. `docker compose down -v` deletes them, so leave out `-v`.
+
 ## Data credits
 
 Roads and hospitals © OpenStreetMap contributors. Terrain: Copernicus DEM GLO-30. Land cover: ESA WorldCover 2021. Forecast: Open-Meteo and ECMWF. Drains: Jabalpur Municipal Corporation map in NGT O.A. 625/2024.

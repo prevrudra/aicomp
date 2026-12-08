@@ -11,6 +11,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -19,10 +22,11 @@ public class SimulationService {
     public static final int FRAMES = 36;
     /** One byte per cell: depth in units of 2 cm, so 255 = 5.1 m. */
     public static final double BYTE_METRES = 0.02;
-    private static final int CACHED_RUNS = 24;
+    private static final int CACHED_RUNS = 60;
 
     private final CityData city;
     private final FloodEngine engine;
+    private final boolean warmUp;
     private final Map<Storm, CompletableFuture<Run>> cache = Collections.synchronizedMap(
             new LinkedHashMap<>(16, 0.75f, true) {
                 @Override
@@ -31,9 +35,26 @@ public class SimulationService {
                 }
             });
 
-    public SimulationService(CityData city, FloodEngine engine) {
+    public SimulationService(CityData city, FloodEngine engine, @Value("${monsoon.warm-up:false}") boolean warmUp) {
         this.city = city;
         this.engine = engine;
+        this.warmUp = warmUp;
+    }
+
+    /** Works out the storms the app offers as buttons, and the README demo, so nobody waits for them on a slow server. */
+    @EventListener(ApplicationReadyEvent.class)
+    void warmUp() {
+        if (!warmUp) return;
+        Thread t = new Thread(() -> {
+            for (double blockage : new double[] {0.5, 0, 0.9}) {
+                for (Storm s : List.of(new Storm(108.2, 5, blockage, false), new Storm(119.6, 10, blockage, true),
+                        new Storm(45, 1.5, blockage, false), new Storm(12, 1, blockage, false), new Storm(60, 3, blockage, false))) {
+                    run(s);
+                }
+            }
+        }, "warm-up");
+        t.setDaemon(true);
+        t.start();
     }
 
     public record LocalityResult(String id, double depthCm, Double hoursToFlood, Level level, int pastReports) {

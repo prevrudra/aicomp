@@ -1,0 +1,29 @@
+# Production setup. Only the web container is reachable, and only from this machine: nginx sits in front of it.
+name: monsoon-shield
+services:
+  ai:
+    build: { context: ., dockerfile: deploy/ai.Dockerfile }
+    restart: unless-stopped
+    mem_limit: 700m
+    cpus: 1
+    logging: &logs { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+  backend:
+    build: { context: ., dockerfile: deploy/backend.Dockerfile }
+    restart: unless-stopped
+    depends_on: [ai]
+    environment: { MONSOON_AI_URL: "http://ai:8010", MONSOON_WARMUP: "true" }
+    volumes: ["reports:/app/var"]
+    mem_limit: 900m
+    cpus: 4
+    cpu_shares: 256 # other sites on the machine go first
+    logging: *logs
+  web:
+    build: { context: ., dockerfile: deploy/web.Dockerfile }
+    restart: unless-stopped
+    depends_on: [backend]
+    ports: ["127.0.0.1:3800:3000"]
+    mem_limit: 500m
+    cpus: 1
+    logging: *logs
+volumes:
+  reports:
