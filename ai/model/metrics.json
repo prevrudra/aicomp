@@ -1,0 +1,15 @@
+{
+ "model": "gaussian process",
+ "trained_on": 320,
+ "tested_on": 80,
+ "cross_validation_mean_error_cm": {
+  "gaussian process": 0.37,
+  "neural network": 0.68,
+  "extra trees": 0.83
+ },
+ "mean_error_cm": 0.3,
+ "error_95_cm": 1.3,
+ "flood_calls_correct_pct": 99.5,
+ "floods_caught_pct": 99.4,
+ "false_alarm_pct": 0.5
+}

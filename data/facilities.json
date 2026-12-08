@@ -1,0 +1,443 @@
+[
+ {
+  "name": "Aashish Hospital",
+  "lat": 23.16016,
+  "lon": 79.92402,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Abhinandan Hospital and Research Centre",
+  "lat": 23.201,
+  "lon": 79.95185,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Aditya Superspeciality Hospital and Trauma Centre",
+  "lat": 23.16058,
+  "lon": 79.92855,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Agrawal Eye & Child Care Centre",
+  "lat": 23.15476,
+  "lon": 79.92527,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Akshay Maternity And Nursing Home",
+  "lat": 23.15007,
+  "lon": 79.92498,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Apex Hospital And Research Centre - Jabalpur",
+  "lat": 23.14746,
+  "lon": 79.88224,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Ayurvedic College, Jabalpur",
+  "lat": 23.11025,
+  "lon": 79.93121,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Ayushman Childrens Hospital",
+  "lat": 23.16423,
+  "lon": 79.93565,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Batalia Eye Hospital",
+  "lat": 23.16948,
+  "lon": 79.93765,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Best Super Speciality Hospital",
+  "lat": 23.16021,
+  "lon": 79.92322,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Bhandari Memorial Hospital",
+  "lat": 23.15445,
+  "lon": 79.93742,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Bharat Hospital and Research Center",
+  "lat": 23.17152,
+  "lon": 79.92358,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Bombay Hospital and Research Center",
+  "lat": 23.1686,
+  "lon": 79.92825,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "CH Elgin Hospital Jabalpur",
+  "lat": 23.16751,
+  "lon": 79.94918,
+  "emergency": false,
+  "phone": "0761-2625622"
+ },
+ {
+  "name": "Central India Kidney Hospital",
+  "lat": 23.16599,
+  "lon": 79.92465,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Chhavi Eye Hospital",
+  "lat": 23.16772,
+  "lon": 79.92283,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Chiranjeev Children Hospital",
+  "lat": 23.16899,
+  "lon": 79.92962,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Chirayu Intensive Care Hospital and Research Centre",
+  "lat": 23.16599,
+  "lon": 79.92277,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "City Hospital",
+  "lat": 23.16236,
+  "lon": 79.94438,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Dashmesh Hospital and Research Center",
+  "lat": 23.15641,
+  "lon": 79.91912,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "District Hospital (Victoria) Jabalpur",
+  "lat": 23.17222,
+  "lon": 79.93636,
+  "emergency": false,
+  "phone": "0761-2622202"
+ },
+ {
+  "name": "Dr. Gupats Uday Nursing Home and Resesarch Centre",
+  "lat": 23.16916,
+  "lon": 79.92411,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Dr. Ravi Agrawal Eye Hospital and Phaco Centre",
+  "lat": 23.16061,
+  "lon": 79.93459,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Dube Surgical And Dental Hospital - Jabalpur",
+  "lat": 23.17596,
+  "lon": 79.94631,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Golcha Hospital And Urological Research Centre",
+  "lat": 23.16391,
+  "lon": 79.93345,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Government hospital ,Cantt, Jabalpur",
+  "lat": 23.15173,
+  "lon": 79.9465,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Government hospital Ranjhi",
+  "lat": 23.19512,
+  "lon": 79.99135,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Grover hospital",
+  "lat": 23.1658,
+  "lon": 79.92303,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Harshey Hospital",
+  "lat": 23.16724,
+  "lon": 79.913,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Hitkarini College Of Engineering and Technology, Dental College , Jabalpur",
+  "lat": 23.16326,
+  "lon": 79.99701,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Hussain Eye Hospital and Lesar and Pacho Surgery Cente",
+  "lat": 23.1591,
+  "lon": 79.93747,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Jabalpur Hospital Research Centre",
+  "lat": 23.16198,
+  "lon": 79.93653,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Jamdar Hospital Pvt Ltd",
+  "lat": 23.16943,
+  "lon": 79.92867,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Jan Jyoti Eye Hospital and Zyoptix Laser Centre",
+  "lat": 23.17165,
+  "lon": 79.92503,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Jk Hospital",
+  "lat": 23.1647,
+  "lon": 79.93013,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Johri Hospital",
+  "lat": 23.16564,
+  "lon": 79.92573,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Kajal Maternity And Children Hospital",
+  "lat": 23.19981,
+  "lon": 79.9475,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Mahakoshal Hospital",
+  "lat": 23.16426,
+  "lon": 79.92578,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Marble City Hospital",
+  "lat": 23.16339,
+  "lon": 79.93536,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Medical City Silver Oak",
+  "lat": 23.16392,
+  "lon": 79.93924,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Metro Hospital and Cancer Research Centre",
+  "lat": 23.18658,
+  "lon": 79.92862,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Mohanlal Hargovind Das Charitable Trust Hospital",
+  "lat": 23.16721,
+  "lon": 79.92475,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Narmada Hospital, Jabalpur",
+  "lat": 23.17728,
+  "lon": 79.90999,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "National Hospital, Jabalpur",
+  "lat": 23.17077,
+  "lon": 79.92873,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Nemo Heart Hospital",
+  "lat": 23.19378,
+  "lon": 79.913,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Omega Childrens Hospital",
+  "lat": 23.17094,
+  "lon": 79.92831,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "P.G. Hospital",
+  "lat": 23.16455,
+  "lon": 79.92516,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Pandey Hospital Pvt Ltd",
+  "lat": 23.17449,
+  "lon": 79.9468,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Rama Chatterjee Nursing Maternity Home Frature",
+  "lat": 23.16869,
+  "lon": 79.91554,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Ranjhi Government Hospital",
+  "lat": 23.19507,
+  "lon": 79.99125,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "S C Gupta Memorial Hospital and Research Centre",
+  "lat": 23.14878,
+  "lon": 79.93645,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Samadhan Children's Hospital",
+  "lat": 23.16627,
+  "lon": 79.92382,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Sanjeevan Hospital and Research Centre, Jabalpur",
+  "lat": 23.19697,
+  "lon": 79.94009,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Saptarishi Hospital",
+  "lat": 23.1671,
+  "lon": 79.92836,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Sarvoday Hospital and Research Centre",
+  "lat": 23.16227,
+  "lon": 79.93547,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Seth Govonddas Hospital",
+  "lat": 23.17192,
+  "lon": 79.93705,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Seth Mannulal Jagannathdas Trust",
+  "lat": 23.17944,
+  "lon": 79.93157,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Shalby Hospital, Jabalpur",
+  "lat": 23.18497,
+  "lon": 79.90877,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Shishu Mangal Hospital",
+  "lat": 23.16725,
+  "lon": 79.9274,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Shri Jagdish Children Hospital",
+  "lat": 23.17622,
+  "lon": 79.95641,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Shubh Labh Hospital",
+  "lat": 23.16621,
+  "lon": 79.92457,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Silver Oak Hospital",
+  "lat": 23.16372,
+  "lon": 79.93925,
+  "emergency": false,
+  "phone": null
+ },
+ {
+  "name": "Sutika Gruha and Shishu Kalyan Kendra",
+  "lat": 23.16684,
+  "lon": 79.92414,
+  "emergency": false,
+  "phone": null
+ }
+]

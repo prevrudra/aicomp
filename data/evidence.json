@@ -1,0 +1,94 @@
+{
+ "validation": {
+  "reported": 23,
+  "control": 600,
+  "elevation_auc": 0.502,
+  "jul2019": {
+   "auc": 0.645,
+   "ci": [
+    0.56,
+    0.74
+   ],
+   "reported_over_15cm": 12,
+   "control_over_15cm_pct": 35,
+   "median_reported_cm": 16,
+   "median_control_cm": 9,
+   "places": {
+    "damoh-naka": 36,
+    "dhanvantari-nagar": 21,
+    "adhartal": 13,
+    "ranital": 43,
+    "garha": 6,
+    "madan-mahal": 41,
+    "gupteshwar": 5,
+    "cherital": 10,
+    "sangam-colony": 16,
+    "state-bank-colony": 11,
+    "sneh-nagar": 10,
+    "agha-chowk": 4,
+    "shanti-nagar": 9,
+    "ambedkar-chowk": 29,
+    "civic-centre": 108,
+    "russel-chowk": 60,
+    "collectorate": 20,
+    "krishi-mandi": 35,
+    "wright-town": 35,
+    "ghamapur": 14,
+    "medical": 6,
+    "ukhari": 57,
+    "sadar": 1
+   }
+  },
+  "jul2024": {
+   "auc": 0.65,
+   "ci": [
+    0.56,
+    0.73
+   ],
+   "reported_over_15cm": 11,
+   "control_over_15cm_pct": 36,
+   "median_reported_cm": 14,
+   "median_control_cm": 8,
+   "places": {
+    "damoh-naka": 34,
+    "dhanvantari-nagar": 23,
+    "adhartal": 11,
+    "ranital": 57,
+    "garha": 5,
+    "madan-mahal": 50,
+    "gupteshwar": 4,
+    "cherital": 8,
+    "sangam-colony": 14,
+    "state-bank-colony": 11,
+    "sneh-nagar": 11,
+    "agha-chowk": 3,
+    "shanti-nagar": 8,
+    "ambedkar-chowk": 31,
+    "civic-centre": 114,
+    "russel-chowk": 65,
+    "collectorate": 26,
+    "krishi-mandi": 38,
+    "wright-town": 52,
+    "ghamapur": 13,
+    "medical": 11,
+    "ukhari": 58,
+    "sadar": 1
+   }
+  }
+ },
+ "ai": {
+  "model": "gaussian process",
+  "trained_on": 320,
+  "tested_on": 80,
+  "cross_validation_mean_error_cm": {
+   "gaussian process": 0.37,
+   "neural network": 0.68,
+   "extra trees": 0.83
+  },
+  "mean_error_cm": 0.3,
+  "error_95_cm": 1.3,
+  "flood_calls_correct_pct": 99.5,
+  "floods_caught_pct": 99.4,
+  "false_alarm_pct": 0.5
+ }
+}

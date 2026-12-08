@@ -1,0 +1,36 @@
+{
+"events":[
+{"id": "cdp", "date": "2009-10-27", "label": "City Development Plan, cited in the central drainage appraisal", "rainMm": null, "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/AFFIDAVIT%20BY%20R-1%20JABALPUR%20MC%20IN%20OA%20NO.%20223%20of%202025%20NEWS%20ITEM%20TITLED%20YEH%20BHI%20AJAB%20CRORE%20KE%20BANE%20NAALE%20MEIN%20BHARA%20MALBA%20AGAL%20BAGAL%20SE%20NIKAL%20RAHA%20PAANI.pdf"},
+{"id": "jul2019", "date": "2019-07-02", "label": "The Hitavada, 3 July 2019", "rainMm": 108.2, "url": "https://www.thehitavada.com/Encyc/2019/7/3/Torrential-rains-throw-life-out-of-gear-in-city.html"},
+{"id": "jul2020", "date": "2020-07-23", "label": "Municipal inspection list, The Hitavada, 23 July 2020", "rainMm": null, "url": "https://www.thehitavada.com/Encyc/2020/7/23/JMC-leaving-no-stone-unturned-to-check-water-logging-this-year.html"},
+{"id": "jun2024", "date": "2024-06-27", "label": "Flood control room complaints, The Hitavada, 28 June 2024", "rainMm": null, "url": "https://thehitavada.com/Encyc/2024/6/28/Season-s-first-downpour-exposes-JMC-s-tall-claims-inundates-many-areas.html"},
+{"id": "jul2024", "date": "2024-07-22", "label": "The Hitavada, 23 July 2024", "rainMm": 119.6, "url": "https://thehitavada.com/Encyc/2024/7/23/Inundated.html"},
+{"id": "jmc2025", "date": "2025-06-09", "label": "Municipal Corporation letter to NDMA, June 2025", "rainMm": null, "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/AFFIDAVIT%20BY%20R-1%20JABALPUR%20MC%20IN%20OA%20NO.%20223%20of%202025%20NEWS%20ITEM%20TITLED%20YEH%20BHI%20AJAB%20CRORE%20KE%20BANE%20NAALE%20MEIN%20BHARA%20MALBA%20AGAL%20BAGAL%20SE%20NIKAL%20RAHA%20PAANI.pdf"},
+{"id": "jun2026", "date": "2026-06-09", "label": "Palpal India, 10 June 2026", "rainMm": null, "url": "https://www.palpalindia.com/2026/06/10/madhya-pradesh-Jabalpur-first-rain-exposed-city-lack-of-preparedness-waterlogging-power-outages-and-fallen-trees-bringing-city-to-standstill..html"},
+{"id": "aug2026", "date": "2026-08-22", "label": "ETV Bharat, 22 August 2026", "rainMm": null, "url": "https://www.etvbharat.com/hi/state/jabalpur-heavy-rainfall-narmada-river-submerges-gwarighat-tilwara-bhedaghat-bargi-dam-gates-open-mps26082203502"}
+],
+"localities":[
+{"id": "damoh-naka", "en": "Damoh Naka", "hi": "दमोह नाका", "lat": 23.1866, "lon": 79.9286, "basis": "Metro Hospital, Damoh Naka (OSM)", "reports": ["jul2019", "jul2020", "jun2024", "jun2026"]},
+{"id": "dhanvantari-nagar", "en": "Dhanvantari Nagar", "hi": "धन्वंतरि नगर", "lat": 23.1634, "lon": 79.8853, "basis": "OSM suburb point", "reports": ["jun2024", "jul2024", "jun2026"]},
+{"id": "adhartal", "en": "Adhartal", "hi": "अधारताल", "lat": 23.197, "lon": 79.9401, "basis": "Sanjeevan Hospital, Ramnagar, Adhartal (OSM)", "reports": ["jul2019", "jul2020", "jun2024", "jmc2025"]},
+{"id": "ranital", "en": "Ranital", "hi": "रानीताल", "lat": 23.1732, "lon": 79.9229, "basis": "Ranital Stadium (OSM)", "reports": ["jul2020", "jun2026"]},
+{"id": "garha", "en": "Garha", "hi": "गढ़ा", "lat": 23.1568, "lon": 79.9004, "basis": "Devtaal lake, Garha (OSM)", "reports": ["jul2019", "jun2024"]},
+{"id": "madan-mahal", "en": "Madan Mahal underbridge", "hi": "मदन महल अंडरब्रिज", "lat": 23.1608, "lon": 79.9187, "basis": "Road tunnel under the railway at Madan Mahal (OSM)", "reports": ["jun2024", "jun2026"]},
+{"id": "gupteshwar", "en": "Gupteshwar", "hi": "गुप्तेश्वर", "lat": 23.1465, "lon": 79.9172, "basis": "PHC Gupteshwar (OSM)", "reports": ["jun2024"]},
+{"id": "cherital", "en": "Cherital", "hi": "चेरीताल", "lat": 23.1824, "lon": 79.9269, "basis": "Cherital Ward address (OSM)", "reports": ["jul2019", "jun2026"]},
+{"id": "sangam-colony", "en": "Sangam Colony", "hi": "संगम कॉलोनी", "lat": 23.1799, "lon": 79.9202, "basis": "Sangam Colony park (OSM)", "reports": ["jul2019", "jun2026"]},
+{"id": "state-bank-colony", "en": "State Bank Colony", "hi": "स्टेट बैंक कॉलोनी", "lat": 23.1817, "lon": 79.9165, "basis": "State Bank Colony Road (OSM)", "reports": ["jul2019"]},
+{"id": "sneh-nagar", "en": "Sneh Nagar", "hi": "स्नेह नगर", "lat": 23.1849, "lon": 79.9077, "basis": "UPHC Sneh Nagar (OSM)", "reports": ["jul2019"]},
+{"id": "agha-chowk", "en": "Agha Chowk", "hi": "आगा चौक", "lat": 23.1754, "lon": 79.9253, "basis": "Aaga Chowk business (OSM)", "reports": ["jul2019"]},
+{"id": "shanti-nagar", "en": "Shanti Nagar", "hi": "शांति नगर", "lat": 23.1921, "lon": 79.9295, "basis": "Shanti Nagar Road address (OSM)", "reports": ["jul2019"]},
+{"id": "ambedkar-chowk", "en": "Ambedkar Chowk", "hi": "अंबेडकर चौक", "lat": 23.1705, "lon": 79.9473, "basis": "Ambedkar Chowk (OSM)", "reports": ["jul2019"]},
+{"id": "civic-centre", "en": "Civic Centre", "hi": "सिविक सेंटर", "lat": 23.168, "lon": 79.9342, "basis": "Civic Centre Park (OSM)", "reports": ["jul2019"]},
+{"id": "russel-chowk", "en": "Russel Chowk", "hi": "रसल चौक", "lat": 23.1623, "lon": 79.9355, "basis": "Hospital at Russel Crossing (OSM)", "reports": ["jun2026"]},
+{"id": "collectorate", "en": "Collectorate", "hi": "कलेक्ट्रेट", "lat": 23.1668, "lon": 79.9452, "basis": "District Collectorate (OSM)", "reports": ["jun2026"]},
+{"id": "krishi-mandi", "en": "Krishi Upaj Mandi", "hi": "कृषि उपज मंडी", "lat": 23.1889, "lon": 79.9172, "basis": "Krishi Upaj Mandi (OSM)", "reports": ["jun2026"]},
+{"id": "wright-town", "en": "Wright Town", "hi": "राइट टाउन", "lat": 23.1646, "lon": 79.9272, "basis": "Wright Town Stadium (OSM)", "reports": ["jmc2025"]},
+{"id": "ghamapur", "en": "Ghamapur Chowk", "hi": "घमापुर चौक", "lat": 23.1767, "lon": 79.9462, "basis": "Ghamapur Chowk (OSM)", "reports": ["jul2020"]},
+{"id": "medical", "en": "Medical College", "hi": "मेडिकल कॉलेज", "lat": 23.1502, "lon": 79.8813, "basis": "NSCB Medical College (OSM)", "reports": ["jun2024"]},
+{"id": "ukhari", "en": "Ukhari", "hi": "उखरी", "lat": 23.1789, "lon": 79.911, "basis": "Ukhari Chowk (OSM)", "reports": ["cdp"]},
+{"id": "sadar", "en": "Sadar", "hi": "सदर", "lat": 23.1516, "lon": 79.9461, "basis": "OSM suburb point", "reports": ["jmc2025"]}
+]}

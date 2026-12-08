@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: monsoon-shield
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:h2:file:./var/reports
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,application/geo+json,application/octet-stream
+monsoon:
+  data-dir: ${MONSOON_DATA_DIR:../data}
+  ai-url: ${MONSOON_AI_URL:http://localhost:8010}
+  forecast-url: https://api.open-meteo.com
+  ensemble-url: https://ensemble-api.open-meteo.com
