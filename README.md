@@ -81,10 +81,21 @@ pages and map        flood physics,           fast copy of the
 ```bash
 (cd backend && mvn test)
 (cd ai && uv run --group dev pytest)
-(cd frontend && npm run lint && npm run build)
+(cd frontend && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build)
 ```
 
+GitHub runs all of these on every push to main and every pull request (`.github/workflows/test.yml`).
+
 After changing the flood engine or the terrain, run `ai/retrain.sh` to rebuild the AI model and the scores. It takes about 20 minutes.
+
+## Security and privacy
+
+- **No accounts and no names.** Reports hold a place, a type, a time and an optional note. The form asks people to leave out names and phone numbers.
+- **One vote each.** A hazard leaves the map when two visitors say it is fixed. The server tells visitors apart by a salted hash of their address, kept only in memory. People who share one internet connection count as one visitor.
+- **Limits per visitor.** The backend allows 20 reports or votes and 240 simulations or AI curves a minute. Change them in `backend/src/main/resources/application.yaml`.
+- **Browser protection.** Each page view gets its own content security policy (`frontend/proxy.ts`), so injected scripts do not run and other sites cannot frame the app.
+- **Private services.** The backend and the AI service listen only on this machine. To open the backend to others, set `MONSOON_ADDRESS`.
+- **Checked model file.** The AI service opens `emulator.joblib` only if it matches `emulator.sha256`.
 
 ## Live site and updates
 

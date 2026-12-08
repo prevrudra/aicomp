@@ -4,7 +4,6 @@ Model type is chosen by cross-validation on the training storms; accuracy is the
 """
 import json
 from pathlib import Path
-import joblib
 import numpy as np
 from sklearn.compose import TransformedTargetRegressor
 from sklearn.ensemble import ExtraTreesRegressor
@@ -14,7 +13,7 @@ from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from app.emulator import MODEL_FILE, Emulator, features
+from app.emulator import MODEL_FILE, Emulator, features, save
 
 CSV = MODEL_FILE.parent / "training.csv"
 FLOOD = 0.15
@@ -22,7 +21,10 @@ FLOOD = 0.15
 
 def candidates():
     kernel = ConstantKernel(1.0) * RBF(np.full(7, 3.0), (0.1, 1e3)) + WhiteKernel(1e-3)
-    scaled = lambda m: make_pipeline(StandardScaler(), TransformedTargetRegressor(m, transformer=StandardScaler()))
+
+    def scaled(model):
+        return make_pipeline(StandardScaler(), TransformedTargetRegressor(model, transformer=StandardScaler()))
+
     return {
         "gaussian process": scaled(GaussianProcessRegressor(kernel, random_state=0)),
         "neural network": scaled(MLPRegressor(hidden_layer_sizes=(64, 64), alpha=0.3, learning_rate_init=3e-3, max_iter=4000, random_state=0)),
@@ -57,7 +59,7 @@ def main():
     em.metrics = {"model": best, "trained_on": len(train), "tested_on": len(test),
                   "cross_validation_mean_error_cm": {k: v["mean_error_cm"] for k, v in cv.items()},
                   **score(test[:, 4:], em.predict(test[:, :4]))}
-    joblib.dump(em, MODEL_FILE, compress=3)
+    save(em)
     (MODEL_FILE.parent / "metrics.json").write_text(json.dumps(em.metrics, indent=1))
     print(json.dumps(em.metrics, indent=1))
 

@@ -1,10 +1,9 @@
 """HTTP service around the emulator. Run with: uv run uvicorn app.main:app --port 8010"""
 from contextlib import asynccontextmanager
-import joblib
 import numpy as np
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
-from app.emulator import MODEL_FILE
+from app.emulator import load
 
 
 class Storm(BaseModel):
@@ -25,7 +24,7 @@ class Prediction(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.emulator = joblib.load(MODEL_FILE)
+    app.state.emulator = load()
     yield
 
 

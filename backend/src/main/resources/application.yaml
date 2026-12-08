@@ -12,6 +12,11 @@ spring:
     open-in-view: false
 server:
   port: ${PORT:8080}
+  address: ${MONSOON_ADDRESS:127.0.0.1} # only this machine, unless told otherwise
+  forward-headers-strategy: native # read the visitor's address from nginx, but only trust private networks to send it
+  error:
+    include-stacktrace: never
+    include-message: never
   compression:
     enabled: true
     mime-types: application/json,application/geo+json,application/octet-stream
@@ -20,3 +25,5 @@ monsoon:
   ai-url: ${MONSOON_AI_URL:http://localhost:8010}
   forecast-url: https://api.open-meteo.com
   ensemble-url: https://ensemble-api.open-meteo.com
+  writes-per-minute: 20
+  heavy-reads-per-minute: 240

@@ -10,7 +10,11 @@ export const DEPTH_CLASSES = [
 
 /** Alert colours, always shown with a word or a number beside them. */
 export const LEVEL_COLOUR: Record<Level, string> = {
-  CLEAR: "#7d918b", WATCH: "#e3b100", FLOODED: "#ef7d00", DANGEROUS: "#d4261c", SEVERE: "#7a0f2b",
+  CLEAR: "#7d918b",
+  WATCH: "#e3b100",
+  FLOODED: "#ef7d00",
+  DANGEROUS: "#d4261c",
+  SEVERE: "#7a0f2b",
 };
 
 const SCALE = 3;
@@ -40,11 +44,18 @@ export function drawDepth(canvas: HTMLCanvasElement, grid: Grid, depths: Uint8Ar
   const img = ctx.createImageData(canvas.width, canvas.height);
   const out = new Uint32Array(img.data.buffer);
   for (let y = 0, o = 0; y < canvas.height; y++) {
-    const fy = Math.min(Math.max((y + 0.5) / SCALE - 0.5, 0), ny - 1.001), r = fy | 0, ty = fy - r;
+    const fy = Math.min(Math.max((y + 0.5) / SCALE - 0.5, 0), ny - 1.001),
+      r = fy | 0,
+      ty = fy - r;
     for (let x = 0; x < canvas.width; x++, o++) {
-      const fx = Math.min(Math.max((x + 0.5) / SCALE - 0.5, 0), nx - 1.001), c = fx | 0, tx = fx - c;
+      const fx = Math.min(Math.max((x + 0.5) / SCALE - 0.5, 0), nx - 1.001),
+        c = fx | 0,
+        tx = fx - c;
       const i = at + r * nx + c;
-      const a = depths[i], b = depths[i + 1], d = depths[i + nx], e = depths[i + nx + 1];
+      const a = depths[i],
+        b = depths[i + 1],
+        d = depths[i + nx],
+        e = depths[i + nx + 1];
       if (a | b | d | e) out[o] = LUT[((a * (1 - tx) + b * tx) * (1 - ty) + (d * (1 - tx) + e * tx) * ty + 0.5) | 0];
     }
   }

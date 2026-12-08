@@ -6,6 +6,6 @@
 **/__pycache__
 **/.DS_Store
 .git
-brag-output
+brag-output*
 docs
 ai/pipeline

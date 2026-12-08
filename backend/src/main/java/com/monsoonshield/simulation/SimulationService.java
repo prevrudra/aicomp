@@ -100,7 +100,7 @@ public class SimulationService {
         for (int f = 0; f < FRAMES; f++) {
             float[] depth = r.frames().get(f);
             pack(t, depth, bytes, f * n);
-            flooded[f] = round(builtArea(t, depth, 0.15), 2);
+            flooded[f] = round(builtArea(t, depth, Level.FLOODED_M), 2);
             rain[f] = round(storm.cumulativeMm((f + 1) * r.frameHours()) - storm.cumulativeMm(f * r.frameHours()), 2);
         }
         pack(t, r.maxDepth(), bytes, FRAMES * n);
@@ -113,7 +113,7 @@ public class SimulationService {
 
         return new Run(new Summary(storm, round(storm.peakIntensity(), 1), round(FloodEngine.DESIGN_MM_PER_HOUR, 1),
                 FRAMES, r.frameHours(), List.of(rain), List.of(flooded),
-                round(builtArea(t, r.maxDepth(), 0.15), 2), round(builtArea(t, r.maxDepth(), 0.3), 2),
+                round(builtArea(t, r.maxDepth(), Level.FLOODED_M), 2), round(builtArea(t, r.maxDepth(), Level.DANGEROUS_M), 2),
                 round(1 - r.infiltratedM3() / r.rainM3(), 2), places), bytes);
     }
 

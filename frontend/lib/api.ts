@@ -6,34 +6,76 @@ export type Grid = { nx: number; ny: number; west: number; south: number; east: 
 export type FloodEvent = { id: string; date: string; label: string; rainMm: number | null; url: string };
 export type Place = { id: string; en: string; hi: string; lat: number; lon: number; basis: string; reports: string[] };
 export type City = { grid: Grid; events: FloodEvent[]; localities: Place[] };
-export type PlaceResult = { id: string; depthCm: number; hoursToFlood: number | null; level: Level; pastReports: number };
+export type PlaceResult = {
+  id: string;
+  depthCm: number;
+  hoursToFlood: number | null;
+  level: Level;
+  pastReports: number;
+};
 export type Summary = {
-  peakMmPerHour: number; designMmPerHour: number; frames: number; frameHours: number;
-  rainByFrame: number[]; floodedKm2ByFrame: number[]; floodedKm2: number; unsafeKm2: number;
-  runoffShare: number; localities: PlaceResult[];
+  peakMmPerHour: number;
+  designMmPerHour: number;
+  frames: number;
+  frameHours: number;
+  rainByFrame: number[];
+  floodedKm2ByFrame: number[];
+  floodedKm2: number;
+  unsafeKm2: number;
+  runoffShare: number;
+  localities: PlaceResult[];
 };
 export type Simulation = { storm: Storm; summary: Summary; depths: Uint8Array };
 export type RainCategory = "DRY" | "LIGHT" | "MODERATE" | "HEAVY" | "VERY_HEAVY" | "EXTREMELY_HEAVY";
 export type ForecastDay = {
-  date: string; rainMm: number; category: RainCategory; lowMm: number; highMm: number;
-  chanceHeavy: number; places: { id: string; flooded: number }[];
+  date: string;
+  rainMm: number;
+  category: RainCategory;
+  lowMm: number;
+  highMm: number;
+  chanceHeavy: number;
+  places: { id: string; flooded: number }[];
 };
 export type Forecast = {
-  fetchedAt: string; pastFiveDaysMm: number; soilWet: boolean; aiAvailable: boolean; members: number;
-  hours: { time: string; mm: number }[]; days: ForecastDay[];
+  fetchedAt: string;
+  pastFiveDaysMm: number;
+  soilWet: boolean;
+  aiAvailable: boolean;
+  members: number;
+  hours: { time: string; mm: number }[];
+  days: ForecastDay[];
 };
 export type Curve = { rainMm: number[]; depthCm: number[][]; blockage: number[] };
 export type Kind = "OPEN_CHAMBER" | "WATERLOGGING" | "BLOCKED_DRAIN" | "FALLEN_WIRE" | "FALLEN_TREE";
-export type Report = { id: number; kind: Kind; lat: number; lon: number; note: string | null; createdAt: string; seen: number; fixed: number };
+export type Report = {
+  id: number;
+  kind: Kind;
+  lat: number;
+  lon: number;
+  note: string | null;
+  createdAt: string;
+  seen: number;
+  fixed: number;
+};
 export type Facility = { name: string; lat: number; lon: number; emergency: boolean; phone: string | null };
 export type Validation = {
-  auc: number; ci: [number, number]; reported_over_15cm: number; control_over_15cm_pct: number; places: Record<string, number>;
+  auc: number;
+  ci: [number, number];
+  reported_over_15cm: number;
+  control_over_15cm_pct: number;
+  places: Record<string, number>;
 };
 export type Evidence = {
   validation: { reported: number; control: number; elevation_auc: number; jul2019: Validation; jul2024: Validation };
   ai: {
-    model: string; trained_on: number; tested_on: number; mean_error_cm: number; error_95_cm: number;
-    flood_calls_correct_pct: number; floods_caught_pct: number; false_alarm_pct: number;
+    model: string;
+    trained_on: number;
+    tested_on: number;
+    mean_error_cm: number;
+    error_95_cm: number;
+    flood_calls_correct_pct: number;
+    floods_caught_pct: number;
+    false_alarm_pct: number;
   };
 };
 
@@ -48,9 +90,16 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
   return res;
 }
 
-export const getJson = async <T,>(path: string, signal?: AbortSignal): Promise<T> => (await request(path, { signal })).json();
-export const postJson = async <T,>(path: string, body?: unknown): Promise<T> =>
-  (await request(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined })).json();
+export const getJson = async <T>(path: string, signal?: AbortSignal): Promise<T> =>
+  (await request(path, { signal })).json();
+export const postJson = async <T>(path: string, body?: unknown): Promise<T> =>
+  (
+    await request(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+    })
+  ).json();
 
 export async function simulate(storm: Storm, signal: AbortSignal): Promise<Simulation> {
   const q = stormQuery(storm);

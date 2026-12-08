@@ -64,6 +64,10 @@ public record Terrain(int nx, int ny, double dx, double west, double south, doub
         return !isWater(i) && channelDepth[i] == 0;
     }
 
+    public boolean contains(double lat, double lon) {
+        return lat >= south && lat <= north && lon >= west && lon <= east;
+    }
+
     public int column(double lon) {
         return (int) Math.floor((lon - west) / (east - west) * nx);
     }

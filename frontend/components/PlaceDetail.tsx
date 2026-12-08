@@ -15,7 +15,21 @@ function tippingPoint(rain: number[], depth: number[]): number | null {
   return rain[i - 1] + ((15 - depth[i - 1]) / (depth[i] - depth[i - 1])) * (rain[i] - rain[i - 1]);
 }
 
-export default function PlaceDetail({ place, city, storm, lang, t, onBack }: { place: Place; city: City; storm: Storm; lang: Lang; t: T; onBack: () => void }) {
+export default function PlaceDetail({
+  place,
+  city,
+  storm,
+  lang,
+  t,
+  onBack,
+}: {
+  place: Place;
+  city: City;
+  storm: Storm;
+  lang: Lang;
+  t: T;
+  onBack: () => void;
+}) {
   const { data, error } = useApi<Curve>(`/api/places/${place.id}/curve?hours=${storm.hours}&wet=${storm.wet}`);
   const [clean, , choked] = data ? data.depthCm.map((d) => tippingPoint(data.rainMm, d)) : [];
   const top = data ? Math.max(40, Math.ceil(Math.max(...data.depthCm.flat()) / 20) * 20) : 40;
@@ -24,29 +38,56 @@ export default function PlaceDetail({ place, city, storm, lang, t, onBack }: { p
 
   return (
     <section>
-      <button className="back" onClick={onBack}>← {t("back")}</button>
+      <button className="back" onClick={onBack}>
+        ← {t("back")}
+      </button>
       <h2>{t("curveTitle", { p: place[lang] })}</h2>
       <p className="quiet">{t("curveSub", { h: storm.hours })}</p>
       {error && <p className="notice">{error}</p>}
       {data && (
         <>
-          <Chart label={t("curveTitle", { p: place[lang] })} xLabel={t("rainAxis")} yLabel={t("depthAxis")} xMax={200} yMax={top}
-            xTicks={[0, 50, 100, 150, 200]} yTicks={Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step)}
+          <Chart
+            label={t("curveTitle", { p: place[lang] })}
+            xLabel={t("rainAxis")}
+            yLabel={t("depthAxis")}
+            xMax={200}
+            yMax={top}
+            xTicks={[0, 50, 100, 150, 200]}
+            yTicks={Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step)}
             threshold={{ y: 15, text: "15" }}
-            series={[t("clean"), t("half"), t("choked")].map((name, k) => ({ name, colour: COLOURS[k], points: [[0, 0], ...data.rainMm.map((mm, i) => [mm, data.depthCm[k][i]] as [number, number])] }))} />
+            series={[t("clean"), t("half"), t("choked")].map((name, k) => ({
+              name,
+              colour: COLOURS[k],
+              points: [[0, 0], ...data.rainMm.map((mm, i) => [mm, data.depthCm[k][i]] as [number, number])],
+            }))}
+          />
           <p className="finding">
-            {clean != null && choked != null ? t("tipping", { c: near(clean), b: near(choked) })
-              : choked != null ? t("tippingOne", { b: near(choked) }) : clean == null ? t("tippingNever") : null}
+            {clean != null && choked != null
+              ? t("tipping", { c: near(clean), b: near(choked) })
+              : choked != null
+                ? t("tippingOne", { b: near(choked) })
+                : clean == null
+                  ? t("tippingNever")
+                  : null}
           </p>
         </>
       )}
       <h3>{t("record")}</h3>
       <ul className="sources">
-        {place.reports.map((id) => city.events.find((e) => e.id === id)!).sort((a, b) => b.date.localeCompare(a.date)).map((e) => (
-          <li key={e.id}><a href={e.url} target="_blank" rel="noreferrer">{e.label}</a></li>
-        ))}
+        {place.reports
+          .map((id) => city.events.find((e) => e.id === id)!)
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .map((e) => (
+            <li key={e.id}>
+              <a href={e.url} target="_blank" rel="noreferrer">
+                {e.label}
+              </a>
+            </li>
+          ))}
       </ul>
-      <p className="quiet">{t("located")}: {place.basis}</p>
+      <p className="quiet">
+        {t("located")}: {place.basis}
+      </p>
     </section>
   );
 }

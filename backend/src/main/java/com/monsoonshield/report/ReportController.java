@@ -2,6 +2,7 @@ package com.monsoonshield.report;
 
 import com.monsoonshield.data.CityData;
 import com.monsoonshield.engine.Terrain;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -26,10 +27,12 @@ public class ReportController {
     private static final Duration SHOWN_FOR = Duration.ofDays(60);
 
     private final ReportRepository reports;
+    private final VoteLog votes;
     private final Terrain terrain;
 
-    public ReportController(ReportRepository reports, CityData city) {
+    public ReportController(ReportRepository reports, VoteLog votes, CityData city) {
         this.reports = reports;
+        this.votes = votes;
         this.terrain = city.terrain();
     }
 
@@ -44,7 +47,7 @@ public class ReportController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     HazardReport create(@Valid @RequestBody NewReport r) {
-        if (!(r.lat >= terrain.south() && r.lat <= terrain.north() && r.lon >= terrain.west() && r.lon <= terrain.east())) {
+        if (!terrain.contains(r.lat, r.lon)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "That point is outside Jabalpur");
         }
         String note = r.note == null || r.note.isBlank() ? null : r.note.strip();
@@ -53,18 +56,32 @@ public class ReportController {
 
     @PostMapping("/{id}/seen")
     @Transactional
-    public HazardReport seen(@PathVariable long id) {
-        return after(reports.addSeen(id), id);
+    public HazardReport seen(@PathVariable long id, HttpServletRequest request) {
+        requireFirstVote(id, request);
+        reports.addSeen(id);
+        return find(id);
     }
 
     @PostMapping("/{id}/fixed")
     @Transactional
-    public HazardReport fixed(@PathVariable long id) {
-        return after(reports.addFixed(id), id);
+    public HazardReport fixed(@PathVariable long id, HttpServletRequest request) {
+        requireFirstVote(id, request);
+        reports.addFixed(id);
+        return find(id);
     }
 
-    private HazardReport after(int updated, long id) {
-        if (updated == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No such report");
-        return reports.findById(id).orElseThrow();
+    private void requireFirstVote(long id, HttpServletRequest request) {
+        if (!reports.existsById(id)) throw noSuchReport();
+        if (!votes.add(id, request.getRemoteAddr())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Someone on this connection has already answered for this report");
+        }
+    }
+
+    private HazardReport find(long id) {
+        return reports.findById(id).orElseThrow(ReportController::noSuchReport);
+    }
+
+    private static ResponseStatusException noSuchReport() {
+        return new ResponseStatusException(HttpStatus.NOT_FOUND, "No such report");
     }
 }

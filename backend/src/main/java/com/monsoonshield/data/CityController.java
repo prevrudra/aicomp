@@ -64,9 +64,13 @@ public class CityController {
         return ResponseEntity.ok().cacheControl(DAY).body(new FileSystemResource(settings.file(name + ".geojson")));
     }
 
-    @GetMapping(value = {"/facilities", "/evidence"}, produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<Resource> file(jakarta.servlet.http.HttpServletRequest request) {
-        String name = request.getRequestURI().endsWith("evidence") ? "evidence.json" : "facilities.json";
-        return ResponseEntity.ok().body(new FileSystemResource(settings.file(name)));
+    @GetMapping(value = "/facilities", produces = MediaType.APPLICATION_JSON_VALUE)
+    Resource facilities() {
+        return new FileSystemResource(settings.file("facilities.json"));
+    }
+
+    @GetMapping(value = "/evidence", produces = MediaType.APPLICATION_JSON_VALUE)
+    Resource evidence() {
+        return new FileSystemResource(settings.file("evidence.json"));
     }
 }

@@ -1,5 +1,7 @@
 """The AI model: learns the physics engine's answers so thousands of storms can be judged in milliseconds."""
+import hashlib
 from pathlib import Path
+import joblib
 import numpy as np
 
 MODEL_FILE = Path(__file__).parents[1] / "model" / "emulator.joblib"
@@ -11,6 +13,22 @@ def features(x: np.ndarray) -> np.ndarray:
     mean = rain / hours
     return np.column_stack([np.sqrt(rain), np.log(hours), block, wet, np.sqrt(mean), np.sqrt(rain * (1 + wet)),
                             np.sqrt(np.maximum(2 * mean - 12 * (1 - block), 0))])
+
+
+def checksum(file: Path) -> str:
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def load(file: Path = MODEL_FILE) -> "Emulator":
+    """Opening a joblib file runs code stored in it, so only open the exact file that training wrote."""
+    if checksum(file) != file.with_suffix(".sha256").read_text().strip():
+        raise RuntimeError(f"{file.name} is not the trained model. Restore it from git or run retrain.sh")
+    return joblib.load(file)
+
+
+def save(emulator: "Emulator", file: Path = MODEL_FILE) -> None:
+    joblib.dump(emulator, file, compress=3)
+    file.with_suffix(".sha256").write_text(checksum(file) + "\n")
 
 
 class Emulator:
